@@ -1,0 +1,178 @@
+-- DELETE OLD UI
+pcall(function()
+    local pg = game.Players.LocalPlayer.PlayerGui
+    if pg:FindFirstChild("bindepzaihub") then
+        pg.bindepzaihub:Destroy()
+    end
+end)
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local plr = Players.LocalPlayer
+
+-- GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "bindepzaihub"
+gui.ResetOnSpawn = false
+gui.Parent = plr.PlayerGui
+
+-- ================= SOUNDS =================
+local clickSound = Instance.new("Sound", gui)
+clickSound.SoundId = "rbxassetid://12221967"
+clickSound.Volume = 1
+
+local openSound = Instance.new("Sound", gui)
+openSound.SoundId = "rbxassetid://9118823101"
+openSound.Volume = 1
+
+local function click()
+    clickSound:Play()
+end
+
+-- ================= KEY UI =================
+local keyFrame = Instance.new("Frame", gui)
+keyFrame.Size = UDim2.new(0,260,0,150)
+keyFrame.Position = UDim2.new(0.5,-130,0.5,-75)
+keyFrame.BackgroundColor3 = Color3.fromRGB(35,35,35)
+keyFrame.Active = true
+keyFrame.Draggable = true
+
+local keyStroke = Instance.new("UIStroke", keyFrame)
+keyStroke.Thickness = 2
+
+local kt = Instance.new("TextLabel", keyFrame)
+kt.Size = UDim2.new(1,0,0,35)
+kt.BackgroundTransparency = 1
+kt.Text = "bindepzai hub - Key"
+kt.TextColor3 = Color3.new(1,1,1)
+kt.TextSize = 18
+
+local box = Instance.new("TextBox", keyFrame)
+box.Size = UDim2.new(1,-20,0,35)
+box.Position = UDim2.new(0,10,0,45)
+box.PlaceholderText = "Enter key"
+box.Text = ""
+box.TextSize = 15
+box.BackgroundColor3 = Color3.fromRGB(55,55,55)
+box.TextColor3 = Color3.new(1,1,1)
+box.ClearTextOnFocus = false
+
+local confirm = Instance.new("TextButton", keyFrame)
+confirm.Size = UDim2.new(1,-20,0,35)
+confirm.Position = UDim2.new(0,10,0,95)
+confirm.Text = "Confirm"
+confirm.TextSize = 15
+confirm.BackgroundColor3 = Color3.fromRGB(80,80,80)
+confirm.TextColor3 = Color3.new(1,1,1)
+
+confirm.MouseButton1Click:Connect(click)
+
+-- ================= MAIN MENU =================
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0,300,0,240)
+main.Position = UDim2.new(0.5,-150,0.5,-120)
+main.BackgroundColor3 = Color3.fromRGB(40,40,40)
+main.Visible = false
+main.Active = true
+main.Draggable = true
+
+local mainStroke = Instance.new("UIStroke", main)
+mainStroke.Thickness = 3
+
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.new(1,0,0,35)
+title.BackgroundTransparency = 1
+title.Text = "bindepzai hub"
+title.TextColor3 = Color3.new(1,1,1)
+title.TextSize = 20
+
+-- BUTTON CREATOR
+local buttonStrokes = {}
+
+local function makeButton(text, y, callback)
+    local b = Instance.new("TextButton", main)
+    b.Size = UDim2.new(1,-20,0,35)
+    b.Position = UDim2.new(0,10,0,y)
+    b.Text = text
+    b.TextSize = 14
+    b.BackgroundColor3 = Color3.fromRGB(60,60,60)
+    b.TextColor3 = Color3.new(1,1,1)
+
+    local s = Instance.new("UIStroke", b)
+    s.Thickness = 2
+    table.insert(buttonStrokes, s)
+
+    b.MouseButton1Click:Connect(function()
+        click()
+        callback()
+    end)
+end
+
+makeButton("Evade - Auto Jump",45,function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/catwljzy/catwljz/refs/heads/main/aotojump.txt"))()
+end)
+
+makeButton("Evade - WhakizashiX",85,function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/sccv8/WhakizashiX/refs/heads/main/old%20whakizashi.txt"))()
+end)
+
+makeButton("Blox Fruit - QuantumOnyx",125,function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/flazhy/QuantumOnyx/refs/heads/main/QuantumOnyx.lua"))()
+end)
+
+makeButton("Delete UI",165,function()
+    gui:Destroy()
+end)
+
+-- ================= TOGGLE ? =================
+local toggle = Instance.new("TextButton", gui)
+toggle.Size = UDim2.new(0,50,0,50)
+toggle.Position = UDim2.new(0,15,0.5,-25)
+toggle.Text = "?"
+toggle.TextSize = 40
+toggle.BackgroundColor3 = Color3.fromRGB(255,255,255)
+toggle.TextColor3 = Color3.new(0,0,0)
+toggle.Visible = false
+toggle.Active = true
+toggle.Draggable = true
+
+local toggleStroke = Instance.new("UIStroke", toggle)
+toggleStroke.Thickness = 3
+
+toggle.MouseButton1Click:Connect(function()
+    openSound:Play()
+    main.Visible = not main.Visible
+end)
+
+-- ================= RAINBOW + GLOW =================
+task.spawn(function()
+    local h = 0
+    while true do
+        h = (h + 1) % 360
+        local c = Color3.fromHSV(h/360,1,1)
+
+        main.BackgroundColor3 = c
+        mainStroke.Color = c
+        toggleStroke.Color = c
+        keyStroke.Color = c
+
+        for _,s in ipairs(buttonStrokes) do
+            s.Color = c
+        end
+
+        task.wait(0.03)
+    end
+end)
+
+-- ================= KEY CHECK =================
+confirm.MouseButton1Click:Connect(function()
+    if box.Text == "06122017" then
+        openSound:Play()
+        keyFrame.Visible = false
+        main.Visible = true
+        toggle.Visible = true
+    else
+        box.Text = ""
+        box.PlaceholderText = "Wrong key"
+    end
+end)
